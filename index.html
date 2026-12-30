@@ -348,121 +348,45 @@
   <script>
     const WHATSAPP_NUMBER = "584141713384";
     // Tasa base BCV (actualízala aquí o luego la conectamos a una API).
-    const BCV_OFFICIAL_RATE = 50.0;
-    const INTERNAL_SPREAD_FACTOR = 1.15;
+    const WHATSAPP_NUMBER = "584141713384";
+// Respaldo manual si ambas APIs fallan; el ajuste interno queda oculto al cliente.
+let BCV_OFFICIAL_RATE = 50.0;
+const INTERNAL_SPREAD_FACTOR = 1.15;
 
-    const PRODUCTS = [
-      {
-        id: "soporte-aluminio",
-        name: "Set de soporte en aluminio para base de maleta",
-        category: "maletas",
-        usd: 30,
-        img: "img/soporte-aluminio.jpg",
-        desc: "Soporte metálico resistente para montaje firme de base de maleta."
-      },
-      {
-        id: "soporte-plastico",
-        name: "Set de soporte en plastico para base de maleta",
-        category: "maletas",
-        usd: 20,
-        img: "img/soporte-plastico.jpg",
-        desc: "Juego de soportes ligeros para fijación de base de maleta."
-      },
-      {
-        id: "protector-voge",
-        name: "Protector tablero Voge 625/900 DSX",
-        category: "tableros",
-        usd: 20,
-        img: "img/protector-voge.jpg",
-        desc: "Lámina protectora contra rayones y sol para clúster Voge 625/900 DSX."
-      },
-      {
-        id: "protector-morini",
-        name: "Protector tablero Morini XCape 650",
-        category: "tableros",
-        usd: 20,
-        img: "img/protector-morini.jpg",
-        desc: "Lámina protectora a medida para el tablero de la Morini XCape 650."
-      }
-    ];
+const BCV_ENDPOINTS = [
+  {
+    url: "https://ve.dolarapi.com/v1/dolares/oficial",
+    parse: (data) => Number(data?.promedio ?? data?.venta ?? data?.compra)
+  },
+  {
+    url: "https://dolarbeta.com/api/rates.json",
+    parse: (data) => Number(data?.usd?.bcv?.price)
+  }
+];
 
-    let activeCategory = "todos";
-    let searchQuery = "";
-    const cart = {};
-
-    function toBs(usd) {
-      return usd * BCV_OFFICIAL_RATE * INTERNAL_SPREAD_FACTOR;
-    }
-
-    function formatBs(value) {
-      return value.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("product-grid");
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "todos" || p.category === activeCategory;
-        const matchText = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCat && matchText;
-      });
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p class="col-span-full text-center text-chrome-400 py-8">No se encontraron productos.</p>`;
+async function syncBcvRate() {
+  for (const source of BCV_ENDPOINTS) {
+    try {
+      const res = await fetch(source.url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const rate = source.parse(data);
+      if (Number.isFinite(rate) && rate > 0) {
+        BCV_OFFICIAL_RATE = rate;
+        renderProducts();
+        updateCartUI();
         return;
       }
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-motoBlue/50 transition-all">
-          <div>
-            <div class="relative aspect-[4/3] bg-black/40 overflow-hidden">
-              <img
-                src="${p.img}"
-                alt="${p.name}"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-                onerror="this.src='img/logo.png'"
-              />
-            </div>
-            <div class="p-4 space-y-2">
-              <h3 class="font-display font-bold text-base text-white leading-snug">${p.name}</h3>
-              <p class="text-xs text-chrome-400">${p.desc}</p>
-            </div>
-          </div>
-          <div class="p-4 pt-0 space-y-3">
-            <div class="border-t border-chrome-400/15 pt-3">
-              <div class="font-display font-bold text-xl text-motoBlue">$${p.usd.toFixed(2)} USD</div>
-              <div class="text-xs text-chrome-400">Bs. ${formatBs(toBs(p.usd))}</div>
-            </div>
-            <button
-              type="button"
-              onclick="addToCart('${p.id}')"
-              class="w-full btn-gradient py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-white hover:opacity-95 transition"
-            >
-              Agregar al pedido
-            </button>
-          </div>
-        </article>
-      `).join("");
+    } catch (_) {
+      // Intenta el siguiente respaldo o conserva BCV_OFFICIAL_RATE
     }
+  }
+}
 
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      updateCartUI();
-      openCart();
-    }
-
-    function changeQty(id, delta) {
-      cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      if (cart[id] === 0) delete cart[id];
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const container = document.getElementById("cart-items");
-      const badge = document.getElementById("cart-badge");
-      let totalCount = 0;
-      let totalUsd = 0;
-
+// Renderiza de inmediato con el respaldo y luego actualiza en segundo plano
+renderProducts();
+updateCartUI();
+syncBcvRate();
       const items = Object.entries(cart).map(([id, qty]) => {
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return "";
