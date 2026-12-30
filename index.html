@@ -1,232 +1,538 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luigi Motero — Accesorios, Rutas y Contenido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            motoBlue: '#4ea8de',
+            motoCopper: '#d97742',
+            chrome: {
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0c0e12;
-      --surface: #151921;
-      --surface-2: #1d232f;
-      --text: #eef2f7;
-      --muted: #a2adbd;
-      --chrome: #d5dce6;
-      --accent-blue: #4ea8de;
-      --accent-copper: #d97742;
-      --border: rgba(213, 220, 230, 0.14);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      line-height: 1.5;
-      background:
-        radial-gradient(circle at 80% 10%, rgba(78, 168, 222, 0.08), transparent 35%),
-        radial-gradient(circle at 20% 20%, rgba(217, 119, 66, 0.08), transparent 35%),
-        repeating-linear-gradient(45deg, #0b0d10 0, #0b0d10 2px, #11141a 2px, #11141a 4px);
+      background-color: #090b0f;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 85% 5%, rgba(78, 168, 222, 0.12), transparent 38%),
+        radial-gradient(circle at 12% 18%, rgba(217, 119, 66, 0.10), transparent 35%),
+        repeating-linear-gradient(45deg, #0b0d12 0, #0b0d12 3px, #11151d 3px, #11151d 6px);
     }
-
-    header {
-      position: sticky; top: 0; z-index: 20;
+    .text-metallic {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 48%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(18, 22, 30, 0.88);
+      border: 1px solid rgba(203, 213, 225, 0.14);
       backdrop-filter: blur(10px);
-      background: rgba(12, 14, 18, 0.88);
-      border-bottom: 1px solid var(--border);
     }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 70px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--chrome); font-weight: 800; letter-spacing: 0.08em; }
-    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--text); }
-
-    .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.03em; margin-bottom: 10px; }
-    .hero p { color: var(--muted); max-width: 68ch; margin-bottom: 20px; }
-    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); text-decoration: none; font-weight: 600; cursor: pointer;
+    .btn-gradient {
+      background: linear-gradient(135deg, #4ea8de 0%, #2b6cb0 50%, #d97742 100%);
     }
-    .btn.primary { border-color: transparent; background: linear-gradient(135deg, var(--accent-blue), var(--accent-copper)); color: #090b0f; }
-
-    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.5rem; margin-bottom: 18px; color: var(--chrome); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .card img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
-    .card h3 { font-size: 1.05rem; }
-    .prices { display: flex; flex-direction: column; gap: 2px; }
-    .price-usd { font-size: 1.2rem; font-weight: 800; color: var(--accent-blue); }
-    .price-bs { font-size: 0.95rem; color: var(--muted); }
-
-    .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .video-box { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-    .order-bar {
-      position: sticky; bottom: 14px; z-index: 15; margin-top: 24px;
-      background: var(--surface-2); border: 1px solid var(--accent-blue);
-      border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 12px;
-    }
-    footer { padding: 32px 0; color: var(--muted); font-size: 0.92rem; }
   </style>
 </head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#inicio">
-        <img src="img/logo.png" alt="Logo Luigi Motero" onerror="this.style.display='none'" />
-        <span>LUIGI MOTERO</span>
+<body class="font-sans antialiased selection:bg-motoBlue/30 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-chrome-400/15 bg-[#0a0c10]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <img
+          src="img/logo.png"
+          alt="Logo Luigi Motero"
+          class="w-11 h-11 rounded-xl object-cover border border-chrome-400/30 shadow-lg group-hover:border-motoBlue transition-colors"
+          onerror="this.style.display='none'"
+        />
+        <div class="leading-none">
+          <span class="font-display font-bold text-2xl tracking-wider text-metallic block">LUIGI</span>
+          <span class="font-display font-semibold text-xs tracking-[0.28em] text-chrome-400 block -mt-0.5">MOTERO</span>
+        </div>
       </a>
-      <nav class="nav-links">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#rutas">Rutas y Contenido</a>
-        <a href="#ubicacion">Entrega</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-chrome-300">
+        <a href="#catalogo" class="hover:text-motoBlue transition-colors">Catálogo</a>
+        <a href="#rutas" class="hover:text-motoBlue transition-colors">Rutas y Reviews</a>
+        <a href="#contacto" class="hover:text-motoBlue transition-colors">Contacto</a>
       </nav>
+
+      <button
+        id="open-cart-btn"
+        type="button"
+        class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card hover:border-motoBlue/60 text-sm font-semibold transition-all"
+      >
+        <svg class="w-5 h-5 text-motoBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 22a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span class="hidden sm:inline">Pedido</span>
+        <span id="cart-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-motoCopper text-white text-xs font-bold flex items-center justify-center">0</span>
+      </button>
     </div>
   </header>
 
-  <main class="wrap" id="inicio">
-    <section class="hero">
-      <h1>Accesorios, Rutas y Cultura Motera</h1>
-      <p>
-        Catálogo de @luigimotero: protectores de tablero, soportes para maletas, rutas, viajes y reseñas de fichas técnicas.
-      </p>
-      <div class="socials">
-        <a class="btn" href="https://www.instagram.com/luigimotero/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn" href="https://www.tiktok.com/@luigimotero" target="_blank" rel="noopener">TikTok</a>
-        <a class="btn" href="https://www.youtube.com/@luigimotero" target="_blank" rel="noopener">YouTube</a>
+  <!-- HERO -->
+  <section id="inicio" class="relative py-16 md:py-24 border-b border-chrome-400/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest border border-motoBlue/30 bg-motoBlue/10 text-motoBlue">
+          Equipamiento &amp; Cultura Motera · Venezuela
+        </span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-wide">
+          <span class="text-metallic">Accesorios Reales</span><br />
+          <span class="text-white">para tu Ruta</span>
+        </h1>
+        <p class="text-chrome-300 text-base sm:text-lg max-w-2xl">
+          Protectores de tablero, soportes para bases de maleta y equipamiento probado en carretera. Revisa el catálogo, arma tu pedido y envíalo directo por WhatsApp.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#catalogo" class="btn-gradient px-6 py-3 rounded-xl font-display font-bold tracking-wider uppercase text-sm text-white shadow-lg hover:opacity-95 transition">
+            Ver Catálogo
+          </a>
+          <a href="#rutas" class="px-6 py-3 rounded-xl glass-card hover:border-motoCopper/60 font-display font-semibold tracking-wider uppercase text-sm text-chrome-200 transition">
+            Rutas &amp; Videos
+          </a>
+        </div>
       </div>
-    </section>
 
-    <section id="catalogo">
-      <h2>Catálogo Inicial</h2>
-      <div class="grid" id="product-grid"></div>
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="glass-card p-6 rounded-3xl border border-chrome-400/20 shadow-2xl max-w-sm w-full text-center space-y-4">
+          <img
+            src="img/logo.png"
+            alt="Luigi Motero"
+            class="w-40 h-40 mx-auto rounded-2xl object-cover border border-chrome-400/30 shadow-xl"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <h2 class="font-display font-bold text-2xl text-metallic tracking-wider">@LUIGIMOTERO</h2>
+            <p class="text-sm text-chrome-400 mt-1">Accesorios · Rutas · Reviews de Fichas Técnicas</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-chrome-400/15 text-xs">
+            <a href="https://www.instagram.com/luigimotero/" target="_blank" rel="noopener" class="py-2 rounded-lg bg-white/5 hover:bg-motoBlue/20 hover:text-motoBlue transition">Instagram</a>
+            <a href="https://www.tiktok.com/@luigimotero" target="_blank" rel="noopener" class="py-2 rounded-lg bg-white/5 hover:bg-motoCopper/20 hover:text-motoCopper transition">TikTok</a>
+            <a href="https://www.youtube.com/@luigimotero" target="_blank" rel="noopener" class="py-2 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-400 transition">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="order-bar">
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="py-16 border-b border-chrome-400/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <strong id="cart-summary">0 productos seleccionados</strong>
-          <div id="cart-totals" style="color: var(--muted); font-size: 0.9rem;">Total: $0.00 USD / Bs. 0,00</div>
+          <h2 class="font-display font-bold text-3xl text-metallic tracking-wide">Catálogo de Accesorios</h2>
+          <p class="text-chrome-400 text-sm mt-1">Precios de referencia en USD y su equivalente en Bolívares (Bs.).</p>
         </div>
-        <button class="btn primary" id="whatsapp-order" type="button">Pedir por WhatsApp</button>
-      </div>
-    </section>
-
-    <section id="rutas">
-      <h2>Rutas y Contenido</h2>
-      <div class="videos">
-        <div class="video-box">
-          <iframe src="https://www.youtube.com/embed/YeSr-vmsTeI" title="Video Luigi Motero 1" allowfullscreen></iframe>
-        </div>
-        <div class="video-box">
-          <iframe src="https://www.youtube.com/embed/vMv2cPrM-Cg" title="Video Luigi Motero 2" allowfullscreen></iframe>
+        <div class="w-full md:w-80">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar soporte, Voge, Morini..."
+            class="w-full px-4 py-2.5 rounded-xl glass-card text-sm text-white placeholder:text-chrome-400 focus:outline-none focus:border-motoBlue transition"
+          />
         </div>
       </div>
-    </section>
 
-    <section id="ubicacion">
-      <h2>Entrega y Taller</h2>
-      <p style="color: var(--muted);">
-        Av. Principal de El Hatillo, Urbanización La Boyera, frente al McDonald's y al lado del concesionario CONSUMOTO.
-      </p>
-    </section>
-  </main>
+      <!-- Filtros -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button data-cat="todos" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-motoBlue text-slate-950 transition">Todos</button>
+        <button data-cat="maletas" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider glass-card text-chrome-300 hover:border-motoBlue/50 transition">Soportes / Maletas</button>
+        <button data-cat="tableros" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider glass-card text-chrome-300 hover:border-motoBlue/50 transition">Protectores de Tablero</button>
+      </div>
 
-  <footer>
-    <div class="wrap">Luigi Motero (@luigimotero) · WhatsApp +58 414-1713384</div>
+      <!-- Grid de productos -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- RUTAS Y CONTENIDO -->
+  <section id="rutas" class="py-16 border-b border-chrome-400/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <h2 class="font-display font-bold text-3xl text-metallic tracking-wide">Rutas y Contenido</h2>
+        <p class="text-chrome-400 text-sm mt-1">Últimos videos, viajes y reviews de fichas técnicas en YouTube.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative w-full aspect-video bg-black">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/YeSr-vmsTeI?rel=0"
+              title="Video Luigi Motero 1"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-4 flex items-center justify-between gap-3">
+            <span class="font-display font-semibold text-sm text-chrome-200">Ruta / Review #1</span>
+            <a
+              href="https://youtu.be/YeSr-vmsTeI"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600/30 text-xs font-semibold transition"
+            >
+              Ver en YouTube
+            </a>
+          </div>
+        </article>
+
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative w-full aspect-video bg-black">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/vMv2cPrM-Cg?rel=0"
+              title="Video Luigi Motero 2"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="p-4 flex items-center justify-between gap-3">
+            <span class="font-display font-semibold text-sm text-chrome-200">Ruta / Review #2</span>
+            <a
+              href="https://youtu.be/vMv2cPrM-Cg"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600/30 text-xs font-semibold transition"
+            >
+              Ver en YouTube
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA ÚNICO (Contacto Directo) -->
+  <footer id="contacto" class="bg-[#07090d] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-chrome-400/15">
+      <!-- Columna 1: Marca -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="img/logo.png"
+            alt="Logo Luigi Motero"
+            class="w-10 h-10 rounded-lg object-cover border border-chrome-400/30"
+            onerror="this.style.display='none'"
+          />
+          <span class="font-display font-bold text-xl tracking-wider text-metallic">LUIGI MOTERO</span>
+        </div>
+        <p class="text-sm text-chrome-400 leading-relaxed">
+          Accesorios seleccionados por moteros para moteros. Calidad, protección y estilo para tu compañera de ruta.
+        </p>
+      </div>
+
+      <!-- Columna 2: Contacto Directo -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-sm uppercase tracking-widest text-chrome-200">Contacto Directo</h3>
+        <p class="text-sm text-chrome-400 leading-relaxed">
+          Av. Principal de El Hatillo, Urbanización La Boyera, frente al McDonald's y al lado del concesionario CONSUMOTO.
+        </p>
+        <a
+          href="https://wa.me/584141713384"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-motoBlue hover:text-motoCopper transition-colors"
+        >
+          WhatsApp: +58 414-1713384
+        </a>
+      </div>
+
+      <!-- Columna 3: Sigue en redes sociales (Instagram, TikTok y YouTube) -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-sm uppercase tracking-widest text-chrome-200">Sigue en redes sociales</h3>
+        <p class="text-sm text-chrome-400">Encuéntranos en todas como <span class="text-chrome-200 font-medium">@luigimotero</span></p>
+        <div class="flex items-center gap-3 pt-1">
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/luigimotero/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram Luigi Motero"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-chrome-300 hover:text-pink-400 hover:border-pink-400/50 transition"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.55 1.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/@luigimotero"
+            target="_blank"
+            rel="noopener"
+            aria-label="TikTok Luigi Motero"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-chrome-300 hover:text-motoBlue hover:border-motoBlue/50 transition"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/>
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a
+            href="https://www.youtube.com/@luigimotero"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube Luigi Motero"
+            class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-chrome-300 hover:text-red-500 hover:border-red-500/50 transition"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-chrome-400">
+      © 2026 Luigi Motero (@luigimotero). Todos los derechos reservados.
+    </div>
   </footer>
+
+  <!-- DRAWER CARRITO LATERAL -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-[#0e1218] border-l border-chrome-400/20 flex flex-col">
+      <div class="p-5 border-b border-chrome-400/15 flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl tracking-wide text-metallic">Tu Pedido</h3>
+        <button id="close-cart-btn" type="button" class="text-chrome-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-5 border-t border-chrome-400/15 space-y-4 bg-[#0a0c10]">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-chrome-400">Total USD:</span>
+          <span id="cart-total-usd" class="font-display font-bold text-lg text-motoBlue">$0.00 USD</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-chrome-400">Total Bs.:</span>
+          <span id="cart-total-bs" class="font-semibold text-chrome-200">Bs. 0,00</span>
+        </div>
+        <button
+          id="whatsapp-checkout"
+          type="button"
+          class="w-full btn-gradient py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm text-white shadow-lg hover:opacity-95 transition"
+        >
+          Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
 
   <script>
     const WHATSAPP_NUMBER = "584141713384";
-    // Actualiza este valor base BCV cuando cambie; el ajuste interno queda oculto al cliente.
+    // Tasa base BCV (actualízala aquí o luego la conectamos a una API).
     const BCV_OFFICIAL_RATE = 50.0;
     const INTERNAL_SPREAD_FACTOR = 1.15;
 
     const PRODUCTS = [
-      { id: "soporte-aluminio", name: "Set de soporte en aluminio para base de maleta", usd: 30, img: "img/soporte-aluminio.jpg" },
-      { id: "soporte-plastico", name: "Set de soporte en plastico para base de maleta", usd: 20, img: "img/soporte-plastico.jpg" },
-      { id: "protector-voge", name: "Protector tablero Voge 625/900 DSX", usd: 20, img: "img/protector-voge.jpg" },
-      { id: "protector-morini", name: "Protector tablero Morini XCape 650", usd: 20, img: "img/protector-morini.jpg" }
+      {
+        id: "soporte-aluminio",
+        name: "Set de soporte en aluminio para base de maleta",
+        category: "maletas",
+        usd: 30,
+        img: "img/soporte-aluminio.jpg",
+        desc: "Soporte metálico resistente para montaje firme de base de maleta."
+      },
+      {
+        id: "soporte-plastico",
+        name: "Set de soporte en plastico para base de maleta",
+        category: "maletas",
+        usd: 20,
+        img: "img/soporte-plastico.jpg",
+        desc: "Juego de soportes ligeros para fijación de base de maleta."
+      },
+      {
+        id: "protector-voge",
+        name: "Protector tablero Voge 625/900 DSX",
+        category: "tableros",
+        usd: 20,
+        img: "img/protector-voge.jpg",
+        desc: "Lámina protectora contra rayones y sol para clúster Voge 625/900 DSX."
+      },
+      {
+        id: "protector-morini",
+        name: "Protector tablero Morini XCape 650",
+        category: "tableros",
+        usd: 20,
+        img: "img/protector-morini.jpg",
+        desc: "Lámina protectora a medida para el tablero de la Morini XCape 650."
+      }
     ];
 
+    let activeCategory = "todos";
+    let searchQuery = "";
     const cart = {};
 
     function toBs(usd) {
       return usd * BCV_OFFICIAL_RATE * INTERNAL_SPREAD_FACTOR;
     }
 
-    function formatBs(amount) {
-      return amount.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function formatBs(value) {
+      return value.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function renderProducts() {
       const grid = document.getElementById("product-grid");
-      grid.innerHTML = PRODUCTS.map(p => `
-        <article class="card">
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "todos" || p.category === activeCategory;
+        const matchText = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="col-span-full text-center text-chrome-400 py-8">No se encontraron productos.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-motoBlue/50 transition-all">
           <div>
-            <img src="${p.img}" alt="${p.name}" onerror="this.src='img/logo.png'" />
-            <h3 style="margin-top:10px;">${p.name}</h3>
+            <div class="relative aspect-[4/3] bg-black/40 overflow-hidden">
+              <img
+                src="${p.img}"
+                alt="${p.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                onerror="this.src='img/logo.png'"
+              />
+            </div>
+            <div class="p-4 space-y-2">
+              <h3 class="font-display font-bold text-base text-white leading-snug">${p.name}</h3>
+              <p class="text-xs text-chrome-400">${p.desc}</p>
+            </div>
           </div>
-          <div>
-            <div class="prices">
-              <span class="price-usd">$${p.usd.toFixed(2)} USD</span>
-              <span class="price-bs">Bs. ${formatBs(toBs(p.usd))}</span>
+          <div class="p-4 pt-0 space-y-3">
+            <div class="border-t border-chrome-400/15 pt-3">
+              <div class="font-display font-bold text-xl text-motoBlue">$${p.usd.toFixed(2)} USD</div>
+              <div class="text-xs text-chrome-400">Bs. ${formatBs(toBs(p.usd))}</div>
             </div>
-            <div style="display:flex; gap:8px; margin-top:10px;">
-              <button class="btn" type="button" onclick="changeQty('${p.id}', -1)">-</button>
-              <span id="qty-${p.id}" style="align-self:center; min-width:24px; text-align:center;">0</span>
-              <button class="btn primary" type="button" onclick="changeQty('${p.id}', 1)">Agregar</button>
-            </div>
+            <button
+              type="button"
+              onclick="addToCart('${p.id}')"
+              class="w-full btn-gradient py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-white hover:opacity-95 transition"
+            >
+              Agregar al pedido
+            </button>
           </div>
         </article>
       `).join("");
     }
 
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+      openCart();
+    }
+
     function changeQty(id, delta) {
       cart[id] = Math.max(0, (cart[id] || 0) + delta);
-      document.getElementById(`qty-${id}`).textContent = cart[id];
-      updateSummary();
+      if (cart[id] === 0) delete cart[id];
+      updateCartUI();
     }
 
-    function updateSummary() {
-      let count = 0, totalUsd = 0;
-      for (const p of PRODUCTS) {
-        const q = cart[p.id] || 0;
-        count += q;
-        totalUsd += q * p.usd;
-      }
-      document.getElementById("cart-summary").textContent =
-        count === 1 ? "1 producto seleccionado" : `${count} productos seleccionados`;
-      document.getElementById("cart-totals").textContent =
-        `Total: $${totalUsd.toFixed(2)} USD / Bs. ${formatBs(toBs(totalUsd))}`;
+    function updateCartUI() {
+      const container = document.getElementById("cart-items");
+      const badge = document.getElementById("cart-badge");
+      let totalCount = 0;
+      let totalUsd = 0;
+
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return "";
+        totalCount += qty;
+        totalUsd += p.usd * qty;
+        return `
+          <div class="glass-card p-3 rounded-xl flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-white truncate">${p.name}</div>
+              <div class="text-xs text-motoBlue">$${(p.usd * qty).toFixed(2)} USD · Bs. ${formatBs(toBs(p.usd * qty))}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="changeQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20">-</button>
+              <span class="w-5 text-center text-sm font-bold">${qty}</span>
+              <button type="button" onclick="changeQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = items || `<p class="text-sm text-chrome-400 text-center py-8">Tu pedido está vacío.</p>`;
+      badge.textContent = totalCount;
+      document.getElementById("cart-total-usd").textContent = `$${totalUsd.toFixed(2)} USD`;
+      document.getElementById("cart-total-bs").textContent = `Bs. ${formatBs(toBs(totalUsd))}`;
     }
 
-    document.getElementById("whatsapp-order").addEventListener("click", () => {
-      const lines = PRODUCTS
-        .filter(p => (cart[p.id] || 0) > 0)
-        .map(p => `- ${cart[p.id]}x ${p.name} ($${(cart[p.id] * p.usd).toFixed(2)} USD / Bs. ${formatBs(toBs(cart[p.id] * p.usd))})`);
+    function openCart() { document.getElementById("cart-overlay").classList.remove("hidden"); }
+    function closeCart() { document.getElementById("cart-overlay").classList.add("hidden"); }
 
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-overlay").addEventListener("click", e => {
+      if (e.target.id === "cart-overlay") closeCart();
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-motoBlue", "text-slate-950");
+          b.classList.add("glass-card", "text-chrome-300");
+        });
+        btn.classList.add("bg-motoBlue", "text-slate-950");
+        btn.classList.remove("glass-card", "text-chrome-300");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("whatsapp-checkout").addEventListener("click", () => {
+      const lines = Object.entries(cart).map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        return `- ${qty}x ${p.name} ($${(p.usd * qty).toFixed(2)} USD / Bs. ${formatBs(toBs(p.usd * qty))})`;
+      });
       if (!lines.length) {
-        alert("Selecciona al menos un producto antes de enviar el pedido.");
+        alert("Agrega al menos un producto antes de enviar el pedido.");
         return;
       }
-
-      const text = encodeURIComponent(
-        `Hola Luigi Motero, quiero consultar/pedir:\n${lines.join("\n")}\nEntrega: La Boyera, El Hatillo.`
+      const msg = encodeURIComponent(
+        `Hola Luigi Motero, quiero hacer el siguiente pedido:\n${lines.join("\n")}\n\nRetiro en: La Boyera, El Hatillo.`
       );
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
     });
 
     renderProducts();
+    updateCartUI();
   </script>
 </body>
 </html>
